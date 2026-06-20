@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bakr Thaer Qusay - Technical Consultant, Odoo Partner, Odoo Developer and Implementation Consultant portfolio." />
+  <meta name="theme-color" content="#7c3aed" />
+  <title>Bakr Thaer Qusay | Odoo Consultant & Software Solutions</title>
+  <style>
+    :root {
+      --bg: #f7f7fb;
+      --surface: rgba(255,255,255,.78);
+      --surface-strong: #ffffff;
+      --text: #111827;
+      --muted: #5f6475;
+      --soft: #eef0f7;
+      --line: rgba(17, 24, 39, .1);
+      --primary: #7c3aed;
+      --primary-2: #06b6d4;
+      --primary-3: #f97316;
+      --success: #10b981;
+      --shadow: 0 24px 70px rgba(17,24,39,.12);
+      --shadow-soft: 0 12px 35px rgba(17,24,39,.08);
+      --radius-xl: 32px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1180px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #070915;
+      --surface: rgba(16, 19, 34, .78);
+      --surface-strong: #101322;
+      --text: #f8fafc;
+      --muted: #a5adc3;
+      --soft: #171b2f;
+      --line: rgba(248,250,252,.12);
+      --shadow: 0 24px 70px rgba(0,0,0,.42);
+      --shadow-soft: 0 12px 35px rgba(0,0,0,.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(124, 58, 237, .22), transparent 34%),
+        radial-gradient(circle at 88% 5%, rgba(6, 182, 212, .18), transparent 30%),
+        radial-gradient(circle at 65% 92%, rgba(249, 115, 22, .14), transparent 34%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    body[dir="rtl"] {
+      font-family: Tahoma, Arial, ui-sans-serif, system-ui, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 34px)); margin: auto; }
+
+    .page-noise {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      opacity: .06;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(255,255,255,.72), rgba(255,255,255,.45));
+    }
+    [data-theme="dark"] header { background: linear-gradient(90deg, rgba(7,9,21,.78), rgba(7,9,21,.55)); }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 220px; }
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 10px 25px rgba(124,58,237,.32);
+    }
+    .brand small { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
+    .brand strong { font-size: 15px; letter-spacing: -.02em; }
+
+    .links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .links a {
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .25s ease;
+    }
+    .links a:hover { color: var(--text); background: var(--soft); }
+
+    .actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      min-width: 44px;
+      height: 44px;
+      padding: 0 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-soft);
+      transition: transform .22s ease, border-color .22s ease;
+      font-weight: 900;
+    }
+    .icon-btn:hover { transform: translateY(-2px); border-color: rgba(124,58,237,.45); }
+    .menu-btn { display: none; }
+
+    main { position: relative; z-index: 1; }
+    .hero { padding: 86px 0 54px; position: relative; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 12px;
+      box-shadow: var(--shadow-soft);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .pulse {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--success);
+      box-shadow: 0 0 0 8px rgba(16,185,129,.14);
+    }
+    h1 {
+      font-size: clamp(42px, 7vw, 84px);
+      line-height: .96;
+      letter-spacing: -.07em;
+      margin: 24px 0 18px;
+    }
+    body[dir="rtl"] h1 { letter-spacing: -.035em; line-height: 1.08; }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2), var(--primary-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 0 26px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 14px 19px;
+      min-height: 50px;
+      font-weight: 900;
+      border: 1px solid var(--line);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn.primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      border-color: transparent;
+      box-shadow: 0 18px 34px rgba(124,58,237,.32);
+    }
+    .btn.ghost { background: var(--surface); box-shadow: var(--shadow-soft); }
+    .mini-stack { display: flex; flex-wrap: wrap; gap: 9px; }
+    .chip {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.45);
+      color: var(--muted);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    [data-theme="dark"] .chip { background: rgba(16,19,34,.62); }
+
+    .profile-card {
+      position: relative;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.50));
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    [data-theme="dark"] .profile-card { background: linear-gradient(180deg, rgba(16,19,34,.86), rgba(16,19,34,.58)); }
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,.34), transparent 70%);
+      top: -86px;
+      inset-inline-end: -76px;
+      z-index: -1;
+    }
+    .portrait-wrap {
+      display: grid;
+      grid-template-columns: 148px 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .portrait {
+      width: 148px;
+      height: 148px;
+      object-fit: cover;
+      border-radius: 32px;
+      border: 1px solid var(--line);
+      box-shadow: 0 22px 44px rgba(0,0,0,.18);
+    }
+    .profile-title h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -.04em; }
+    .profile-title p { margin: 0; color: var(--muted); line-height: 1.7; font-weight: 700; }
+    .status-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .status-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 15px;
+    }
+    .status-item b { display: block; font-size: 24px; margin-bottom: 5px; }
+    .status-item span { color: var(--muted); font-size: 13px; font-weight: 800; }
+    .availability {
+      margin-top: 12px;
+      border: 1px solid rgba(16,185,129,.25);
+      background: rgba(16,185,129,.08);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 14px 15px;
+      line-height: 1.7;
+      font-weight: 750;
+    }
+
+    section { padding: 52px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .section-kicker {
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: 12px;
+      font-weight: 950;
+      margin-bottom: 9px;
+    }
+    body[dir="rtl"] .section-kicker { letter-spacing: 0; }
+    h2.section-title {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 46px);
+      letter-spacing: -.05em;
+      line-height: 1.05;
+    }
+    body[dir="rtl"] h2.section-title { letter-spacing: -.025em; line-height: 1.22; }
+    .section-text { max-width: 560px; color: var(--muted); line-height: 1.8; margin: 0; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card {
+      position: relative;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      transition: transform .28s ease, border-color .28s ease, background .28s ease;
+    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(124,58,237,.35); }
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 17px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(124,58,237,.17), rgba(6,182,212,.13));
+      font-size: 24px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 21px; letter-spacing: -.025em; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.75; }
+    .card ul { margin: 14px 0 0; padding-inline-start: 19px; color: var(--muted); line-height: 1.7; }
+    .card li + li { margin-top: 5px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--muted);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .projects .card { min-height: 280px; }
+    .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .project-badge {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(124,58,237,.12);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .timeline { position: relative; display: grid; gap: 14px; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+    .timeline-date { color: var(--primary); font-weight: 950; }
+    .timeline-item h3 { margin: 0 0 8px; }
+    .timeline-item p { margin: 0; color: var(--muted); line-height: 1.7; }
+
+    .skills-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill {
+      padding: 12px 14px;
+      border-radius: 15px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .contact-shell {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .contact-list { display: grid; gap: 12px; }
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .contact-item span:first-child { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items:center; background: var(--soft); }
+    .contact-item b { display: block; margin-bottom: 2px; }
+    .contact-item small { color: var(--muted); }
+    .form { display: grid; gap: 12px; }
+    .field {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--surface-strong);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 14px 16px;
+      outline: none;
+    }
+    textarea.field { min-height: 150px; resize: vertical; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 34px;
+      color: var(--muted);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .hero-grid, .contact-shell { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .links { display: none; position: absolute; top: 76px; inset-inline: 17px; padding: 12px; border: 1px solid var(--line); background: var(--surface-strong); border-radius: 22px; box-shadow: var(--shadow); }
+      .links.open { display: grid; grid-template-columns: 1fr 1fr; }
+      .menu-btn { display: inline-flex; }
+      .brand { min-width: auto; }
+    }
+    @media (max-width: 700px) {
+      .hero { padding-top: 56px; }
+      .grid-3, .grid-2, .status-grid { grid-template-columns: 1fr; }
+      .portrait-wrap { grid-template-columns: 1fr; }
+      .portrait { width: 132px; height: 132px; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .actions { gap: 6px; }
+      .icon-btn { min-width: 42px; height: 42px; padding: 0 10px; }
+      .brand small { display: none; }
+    }
+  </style>
+</head>
+<body data-theme="dark" data-lang="en" dir="ltr">
+  <div class="page-noise"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Bakr Thaer Qusay">
+        <span class="brand-mark">BT</span>
+        <span>
+          <strong data-i18n="brandName">Bakr Thaer Qusay</strong>
+          <small data-i18n="brandRole">Technical Consultant & Odoo Partner</small>
+        </span>
+      </a>
+
+      <nav class="links" id="navLinks" aria-label="Main Navigation">
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#experience" data-i18n="navExperience">Experience</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle Theme">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Change Language">عربي</button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="pulse"></span><span data-i18n="heroEyebrow">Currently building ERP, portals, AI automation and Odoo business systems</span></div>
+          <h1 data-i18n="heroTitle">I design <span class="gradient-text">Odoo systems</span> that turn business operations into smart digital workflows.</h1>
+          <p class="lead" data-i18n="heroLead">Mechatronics Engineer, Technical Consultant and Odoo Partner specialized in Odoo implementation, custom development, VPS/Odoo.sh deployment, logistics/accounting automation, portals, dashboards, and website-to-Odoo integrations.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects"><span>↗</span><span data-i18n="ctaProjects">View Featured Projects</span></a>
+            <a class="btn ghost" href="mailto:bakaralrawi52@gmail.com?subject=Project%20Inquiry%20-%20Bakr%20Portfolio"><span>✉</span><span data-i18n="ctaContact">Start a Project</span></a>
+          </div>
+          <div class="mini-stack" aria-label="Technologies">
+            <span class="chip">Odoo 19</span>
+            <span class="chip">Python</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">Odoo.sh</span>
+            <span class="chip">VPS</span>
+            <span class="chip">Django</span>
+            <span class="chip">WordPress</span>
+            <span class="chip">AI Automation</span>
+          </div>
+        </div>
+
+        <aside class="profile-card reveal" aria-label="Profile Summary">
+          <div class="portrait-wrap">
+            <img class="portrait" src="data:image/jpeg;base64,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" alt="Bakr Thaer Qusay" />
+            <div class="profile-title">
+              <h2 data-i18n="profileName">Bakr Thaer Qusay</h2>
+              <p data-i18n="profileSubtitle">Mechatronics Engineer<br>Odoo Developer & Implementation Consultant</p>
+            </div>
+          </div>
+          <div class="status-grid">
+            <div class="status-item"><b>9+</b><span data-i18n="statProjects">ERP & custom systems</span></div>
+            <div class="status-item"><b>5+</b><span data-i18n="statDomains">Business domains</span></div>
+            <div class="status-item"><b>2025</b><span data-i18n="statSince">Current consulting role</span></div>
+            <div class="status-item"><b>AI</b><span data-i18n="statAI">Automation-ready workflows</span></div>
+          </div>
+          <div class="availability" data-i18n="availability">Available for Odoo implementations, custom modules, portals, ERP planning, VPS deployments, and business-process automation in Iraq and remotely.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="aboutKicker">About</div>
+            <h2 class="section-title" data-i18n="aboutTitle">Engineering mindset. ERP execution. Business-first delivery.</h2>
+          </div>
+          <p class="section-text" data-i18n="aboutText">I combine mechatronics engineering, software development, and Odoo consulting to build systems that fit real operations: sales, accounting, inventory, manufacturing, HR, logistics, approvals, dashboards, websites, and integrations.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card reveal">
+            <div class="card-icon">⚙️</div>
+            <h3 data-i18n="aboutCard1Title">Odoo Implementation</h3>
+            <p data-i18n="aboutCard1Text">End-to-end configuration for Sales, Accounting, Purchase, Inventory, Manufacturing, POS, HR, Maintenance, CRM and industry-specific workflows.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon">🧩</div>
+            <h3 data-i18n="aboutCard2Title">Custom Development</h3>
+            <p data-i18n="aboutCard2Text">Python customizations, reports, approvals, portals, access rules, automation actions, and modules designed around the client’s workflow.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon">🚀</div>
+            <h3 data-i18n="aboutCard3Title">Deployment & Integration</h3>
+            <p data-i18n="aboutCard3Text">Odoo on VPS and Odoo.sh, PostgreSQL, website synchronization, WhatsApp integrations, dashboards, and AI-assisted document processing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="servicesKicker">Services</div>
+            <h2 class="section-title" data-i18n="servicesTitle">What I build for companies</h2>
+          </div>
+          <p class="section-text" data-i18n="servicesText">Systems are not just screens. The goal is to reduce manual work, prevent operational mistakes, connect teams, and make management decisions easier.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card reveal"><div class="card-icon">🏢</div><h3 data-i18n="service1Title">Full ERP Systems</h3><p data-i18n="service1Text">Complete Odoo architecture from analysis and configuration to customization, training, and go-live.</p></div>
+          <div class="card reveal"><div class="card-icon">📊</div><h3 data-i18n="service2Title">Accounting & Logistics Automation</h3><p data-i18n="service2Text">Intercompany workflows, approvals, payments, analytics, dashboards, and reports that follow real accounting and logistics operations.</p></div>
+          <div class="card reveal"><div class="card-icon">🌐</div><h3 data-i18n="service3Title">Websites, Stores & Digital Menus</h3><p data-i18n="service3Text">Professional business websites, e-commerce stores, restaurant digital menus, WordPress/WooCommerce, stock synchronization, sales data sync, and business communication flows.</p></div>
+          <div class="card reveal"><div class="card-icon">🔐</div><h3 data-i18n="service4Title">Portals & Permission Systems</h3><p data-i18n="service4Text">External portals for employees or sales teams, approval systems, role-based visibility, and license-cost reduction strategies.</p></div>
+          <div class="card reveal"><div class="card-icon">☁️</div><h3 data-i18n="service5Title">VPS / Odoo.sh Deployment</h3><p data-i18n="service5Text">Linux server setup, Nginx, domain routing, SSL, staging/production environments, backups, logs, and performance checks.</p></div>
+          <div class="card reveal"><div class="card-icon">🤖</div><h3 data-i18n="service6Title">AI-Assisted Workflows</h3><p data-i18n="service6Text">Document reading, smart field filling, operational assistants, report summarization, and practical AI features inside business systems.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="projectsKicker">Projects</div>
+            <h2 class="section-title" data-i18n="projectsTitle">Featured ERP & software projects</h2>
+          </div>
+          <p class="section-text" data-i18n="projectsText">A selected portfolio covering Odoo on VPS, Odoo.sh, custom logistics, portals, clinics, schools, manufacturing, and multi-branch operations.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card reveal">
+            <div class="project-top"><h3 data-i18n="p1Title">Mayasin Al-Hussam Company ERP System</h3><span class="project-badge">Odoo VPS</span></div>
+            <p data-i18n="p1Text">Full company-management system covering Sales, Accounting, Purchase, Inventory, Manufacturing, POS, HR, Maintenance, and product disassembly workflows, with WhatsApp integration and website-to-Odoo synchronization.</p>
+            <div class="tag-row"><span class="tag">Sales</span><span class="tag">Accounting</span><span class="tag">Woo Sync</span><span class="tag">WhatsApp</span></div>
+          </article>
+          <article class="card reveal">
+            <div class="project-top"><h3 data-i18n="p2Title">Al-Hayat / AstraZeneca Pharmaceutical ERP</h3><span class="project-badge">Odoo.sh</span></div>
+            <p data-i18n="p2Text">Odoo.sh implementation for pharmaceutical trading with accounting, sales, purchase, custom logistics, intercompany workflows, AI document reading, approval portal, and KPI dashboards.</p>
+            <div class="tag-row"><span class="tag">Logistics</span><span class="tag">AI OCR</span><span class="tag">Portal</span><span class="tag">Dashboards</span></div>
+          </article>
+          <article class="card reveal">
+            <div class="project-top"><h3 data-i18n="p3Title">Shopole ERP System</h3><span class="project-badge">Odoo VPS</span></div>
+            <p data-i18n="p3Text">Complete Odoo system for a manufacturing and factory-construction company, with Sales, Purchase, Inventory, Manufacturing, CRM, Maintenance, and an external CRM portal for sales opportunities.</p>
+            <div class="tag-row"><span class="tag">Manufacturing</span><span class="tag">CRM</span><span class="tag">Portal</span><span class="tag">Inventory</span></div>
+          </article>
+          <article class="card reveal">
+            <div class="project-top"><h3 data-i18n="p4Title">Awan Al-Ward ERP System</h3><span class="project-badge">Odoo.sh</span></div>
+            <p data-i18n="p4Text">Odoo.sh customization for a leading agricultural grain trading company with branches in Baghdad, Jordan, and the Netherlands, including Sales, Purchase, Inventory, Manufacturing, Accounting and branch workflows.</p>
+            <div class="tag-row"><span class="tag">Multi-Branch</span><span class="tag">Accounting</span><span class="tag">Inventory</span><span class="tag">Manufacturing</span></div>
+          </article>
+          <article class="card reveal">
+            <div class="project-top"><h3 data-i18n="p5Title">EYE Q Clinic Management System</h3><span class="project-badge">Odoo Community</span></div>
+            <p data-i18n="p5Text">Custom ophthalmology clinic system built on Odoo Community, including a clinic module developed from scratch and integrated with Inventory, Sales, Accounting, and medical report customization.</p>
+            <div class="tag-row"><span class="tag">Clinic</span><span class="tag">Reports</span><span class="tag">Inventory</span><span class="tag">Accounting</span></div>
+          </article>
+          <article class="card reveal">
+            <div class="project-top"><h3 data-i18n="p6Title">TinaClinic Veterinary System</h3><span class="project-badge">PWA</span></div>
+            <p data-i18n="p6Text">Subscription-based Odoo Community solution with a custom veterinary-clinic module, international workflow requirements, Odoo module integration, and PWA-enabled design.</p>
+            <div class="tag-row"><span class="tag">Veterinary</span><span class="tag">PWA</span><span class="tag">Odoo CE</span><span class="tag">SaaS</span></div>
+          </article>
+          <article class="card reveal">
+            <div class="project-top"><h3 data-i18n="p7Title">Al-Furat Schools Group Management System</h3><span class="project-badge">Custom System</span></div>
+            <p data-i18n="p7Text">Planning and managing a full system and website for five private schools, covering operations, teachers, parents, students, dashboards, academic workflows, and smart features.</p>
+            <div class="tag-row"><span class="tag">Schools</span><span class="tag">Website</span><span class="tag">Apps</span><span class="tag">AI Ready</span></div>
+          </article>
+          <article class="card reveal">
+            <div class="project-top"><h3 data-i18n="p8Title">Helm Company Custom ERP</h3><span class="project-badge">Project Planning</span></div>
+            <p data-i18n="p8Text">Designed and managed a custom ERP for a shisha molasses and charcoal factory, covering sales, expenses, debts, inventory, and employee sales interfaces connected to the main system.</p>
+            <div class="tag-row"><span class="tag">Factory</span><span class="tag">Inventory</span><span class="tag">Sales</span><span class="tag">Expenses</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="experienceKicker">Experience</div>
+            <h2 class="section-title" data-i18n="experienceTitle">Professional background</h2>
+          </div>
+          <p class="section-text" data-i18n="experienceText">A mix of software solutions consulting, Odoo implementation, sales leadership exposure, robotics maintenance, and mechatronics engineering.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item reveal"><div class="timeline-date" data-i18n="e1Date">Oct 2025 — Present</div><div><h3 data-i18n="e1Title">Al-Tina — Technical Consulting Engineer in Software Solutions</h3><p data-i18n="e1Text">Technical consulting, Odoo implementation, custom software solutions, workflow analysis, ERP planning, and deployment support.</p></div></div>
+          <div class="timeline-item reveal"><div class="timeline-date" data-i18n="e2Date">May 2024 — Oct 2025</div><div><h3 data-i18n="e2Title">Supercell — Promoter / Team Leader Candidate</h3><p data-i18n="e2Text">Sales department experience with customer communication, team coordination, market understanding, and operational follow-up.</p></div></div>
+          <div class="timeline-item reveal"><div class="timeline-date" data-i18n="e3Date">2023 — 2024</div><div><h3 data-i18n="e3Title">roboiraq — Smart Robots Maintenance & Programming Engineer</h3><p data-i18n="e3Text">Maintenance and programming of smart robots, combining mechanical systems, control logic, and practical troubleshooting.</p></div></div>
+          <div class="timeline-item reveal"><div class="timeline-date" data-i18n="e4Date">2021 — 2025</div><div><h3 data-i18n="e4Title">University of Baghdad — Mechatronics Engineering</h3><p data-i18n="e4Text">Bachelor's Degree from Al-Khwarizmi College of Mechatronics Engineering.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="skillsKicker">Skills</div>
+            <h2 class="section-title" data-i18n="skillsTitle">Technical stack</h2>
+          </div>
+          <p class="section-text" data-i18n="skillsText">A practical stack focused on ERP implementation, server deployment, customization, automation, websites, databases, robotics, and AI.</p>
+        </div>
+        <div class="skills-cloud reveal">
+          <span class="skill">Odoo Implementation</span><span class="skill">Odoo Development</span><span class="skill">Python</span><span class="skill">C++</span><span class="skill">PostgreSQL</span><span class="skill">VPS Management</span><span class="skill">Odoo.sh</span><span class="skill">Django</span><span class="skill">WordPress</span><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">Bootstrap</span><span class="skill">AI</span><span class="skill">AutoCAD</span><span class="skill">LabVIEW</span><span class="skill">MATLAB</span><span class="skill">Robotics</span><span class="skill">IT Help Desk</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="contactKicker">Contact</div>
+            <h2 class="section-title" data-i18n="contactTitle">Let’s build a business system that actually works.</h2>
+          </div>
+          <p class="section-text" data-i18n="contactText">Send a message for Odoo implementation, custom ERP planning, system automation, website/Odoo integration, or technical consulting.</p>
+        </div>
+        <div class="contact-shell">
+          <div class="card reveal">
+            <div class="contact-list">
+              <a class="contact-item" href="mailto:bakaralrawi52@gmail.com"><span>✉</span><span><b>Email</b><small>bakaralrawi52@gmail.com</small></span></a>
+              <a class="contact-item" href="tel:+9647828832409"><span>☎</span><span><b data-i18n="phoneLabel">Phone</b><small>07828832409</small></span></a>
+              <div class="contact-item"><span>📍</span><span><b data-i18n="locationLabel">Location</b><small data-i18n="locationValue">Baghdad, Iraq</small></span></div>
+              <a class="contact-item" href="https://altina-iq.com" target="_blank" rel="noreferrer"><span>↗</span><span><b>Al-Tina</b><small>altina-iq.com</small></span></a>
+            </div>
+          </div>
+          <form class="card form reveal" id="contactForm">
+            <input class="field" id="name" type="text" data-placeholder-en="Your name" data-placeholder-ar="اسمك" placeholder="Your name" required />
+            <input class="field" id="subject" type="text" data-placeholder-en="Project type / subject" data-placeholder-ar="نوع المشروع / الموضوع" placeholder="Project type / subject" required />
+            <textarea class="field" id="message" data-placeholder-en="Tell me what you want to build..." data-placeholder-ar="اكتبلي شنو تريد تبني..." placeholder="Tell me what you want to build..." required></textarea>
+            <button class="btn primary" type="submit"><span>✉</span><span data-i18n="sendBtn">Send via Email</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" data-i18n="footerText">🦂 by Bakr Alrawi</div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        brandName: "Bakr Thaer Qusay", brandRole: "Technical Consultant & Odoo Partner",
+        navAbout: "About", navServices: "Services", navProjects: "Projects", navExperience: "Experience", navContact: "Contact",
+        heroEyebrow: "Currently building ERP, portals, AI automation and Odoo business systems",
+        heroTitle: "I design <span class='gradient-text'>Odoo systems</span> that turn business operations into smart digital workflows.",
+        heroLead: "Mechatronics Engineer, Technical Consultant and Odoo Partner specialized in Odoo implementation, custom development, VPS/Odoo.sh deployment, logistics/accounting automation, portals, dashboards, and website-to-Odoo integrations.",
+        ctaProjects: "View Featured Projects", ctaContact: "Start a Project",
+        profileName: "Bakr Thaer Qusay", profileSubtitle: "Mechatronics Engineer<br>Odoo Developer & Implementation Consultant",
+        statProjects: "ERP & custom systems", statDomains: "Business domains", statSince: "Current consulting role", statAI: "Automation-ready workflows",
+        availability: "Available for Odoo implementations, custom modules, portals, ERP planning, VPS deployments, and business-process automation in Iraq and remotely.",
+        aboutKicker: "About", aboutTitle: "Engineering mindset. ERP execution. Business-first delivery.", aboutText: "I combine mechatronics engineering, software development, and Odoo consulting to build systems that fit real operations: sales, accounting, inventory, manufacturing, HR, logistics, approvals, dashboards, websites, and integrations.",
+        aboutCard1Title: "Odoo Implementation", aboutCard1Text: "End-to-end configuration for Sales, Accounting, Purchase, Inventory, Manufacturing, POS, HR, Maintenance, CRM and industry-specific workflows.",
+        aboutCard2Title: "Custom Development", aboutCard2Text: "Python customizations, reports, approvals, portals, access rules, automation actions, and modules designed around the client’s workflow.",
+        aboutCard3Title: "Deployment & Integration", aboutCard3Text: "Odoo on VPS and Odoo.sh, PostgreSQL, website synchronization, WhatsApp integrations, dashboards, and AI-assisted document processing.",
+        servicesKicker: "Services", servicesTitle: "What I build for companies", servicesText: "Systems are not just screens. The goal is to reduce manual work, prevent operational mistakes, connect teams, and make management decisions easier.",
+        service1Title: "Full ERP Systems", service1Text: "Complete Odoo architecture from analysis and configuration to customization, training, and go-live.",
+        service2Title: "Accounting & Logistics Automation", service2Text: "Intercompany workflows, approvals, payments, analytics, dashboards, and reports that follow real accounting and logistics operations.",
+        service3Title: "Websites, Stores & Digital Menus", service3Text: "Professional business websites, e-commerce stores, restaurant digital menus, WordPress/WooCommerce, stock synchronization, sales data sync, and business communication flows.",
+        service4Title: "Portals & Permission Systems", service4Text: "External portals for employees or sales teams, approval systems, role-based visibility, and license-cost reduction strategies.",
+        service5Title: "VPS / Odoo.sh Deployment", service5Text: "Linux server setup, Nginx, domain routing, SSL, staging/production environments, backups, logs, and performance checks.",
+        service6Title: "AI-Assisted Workflows", service6Text: "Document reading, smart field filling, operational assistants, report summarization, and practical AI features inside business systems.",
+        projectsKicker: "Projects", projectsTitle: "Featured ERP & software projects", projectsText: "A selected portfolio covering Odoo on VPS, Odoo.sh, custom logistics, portals, clinics, schools, manufacturing, and multi-branch operations.",
+        p1Title: "Mayasin Al-Hussam Company ERP System", p1Text: "Full company-management system covering Sales, Accounting, Purchase, Inventory, Manufacturing, POS, HR, Maintenance, and product disassembly workflows, with WhatsApp integration and website-to-Odoo synchronization.",
+        p2Title: "Al-Hayat / AstraZeneca Pharmaceutical ERP", p2Text: "Odoo.sh implementation for pharmaceutical trading with accounting, sales, purchase, custom logistics, intercompany workflows, AI document reading, approval portal, and KPI dashboards.",
+        p3Title: "Shopole ERP System", p3Text: "Complete Odoo system for a manufacturing and factory-construction company, with Sales, Purchase, Inventory, Manufacturing, CRM, Maintenance, and an external CRM portal for sales opportunities.",
+        p4Title: "Awan Al-Ward ERP System", p4Text: "Odoo.sh customization for a leading agricultural grain trading company with branches in Baghdad, Jordan, and the Netherlands, including Sales, Purchase, Inventory, Manufacturing, Accounting and branch workflows.",
+        p5Title: "EYE Q Clinic Management System", p5Text: "Custom ophthalmology clinic system built on Odoo Community, including a clinic module developed from scratch and integrated with Inventory, Sales, Accounting, and medical report customization.",
+        p6Title: "TinaClinic Veterinary System", p6Text: "Subscription-based Odoo Community solution with a custom veterinary-clinic module, international workflow requirements, Odoo module integration, and PWA-enabled design.",
+        p7Title: "Al-Furat Schools Group Management System", p7Text: "Planning and managing a full system and website for five private schools, covering operations, teachers, parents, students, dashboards, academic workflows, and smart features.",
+        p8Title: "Helm Company Custom ERP", p8Text: "Designed and managed a custom ERP for a shisha molasses and charcoal factory, covering sales, expenses, debts, inventory, and employee sales interfaces connected to the main system.",
+        experienceKicker: "Experience", experienceTitle: "Professional background", experienceText: "A mix of software solutions consulting, Odoo implementation, sales leadership exposure, robotics maintenance, and mechatronics engineering.",
+        e1Date: "Oct 2025 — Present", e1Title: "Al-Tina — Technical Consulting Engineer in Software Solutions", e1Text: "Technical consulting, Odoo implementation, custom software solutions, workflow analysis, ERP planning, and deployment support.",
+        e2Date: "May 2024 — Oct 2025", e2Title: "Supercell — Promoter / Team Leader Candidate", e2Text: "Sales department experience with customer communication, team coordination, market understanding, and operational follow-up.",
+        e3Date: "2023 — 2024", e3Title: "roboiraq — Smart Robots Maintenance & Programming Engineer", e3Text: "Maintenance and programming of smart robots, combining mechanical systems, control logic, and practical troubleshooting.",
+        e4Date: "2021 — 2025", e4Title: "University of Baghdad — Mechatronics Engineering", e4Text: "Bachelor's Degree from Al-Khwarizmi College of Mechatronics Engineering.",
+        skillsKicker: "Skills", skillsTitle: "Technical stack", skillsText: "A practical stack focused on ERP implementation, server deployment, customization, automation, websites, databases, robotics, and AI.",
+        contactKicker: "Contact", contactTitle: "Let’s build a business system that actually works.", contactText: "Send a message for Odoo implementation, custom ERP planning, system automation, website/Odoo integration, or technical consulting.",
+        phoneLabel: "Phone", locationLabel: "Location", locationValue: "Baghdad, Iraq", sendBtn: "Send via Email", footerText: "🦂 by Bakr Alrawi"
+      },
+      ar: {
+        brandName: "بكر ثائر قصي", brandRole: "مستشار تقني وشريك أودو",
+        navAbout: "نبذة", navServices: "الخدمات", navProjects: "المشاريع", navExperience: "الخبرة", navContact: "تواصل",
+        heroEyebrow: "أبني حالياً أنظمة ERP وبوابات وأتمتة ذكاء اصطناعي وأنظمة أعمال على أودو",
+        heroTitle: "أصمم <span class='gradient-text'>أنظمة أودو</span> تحول عمليات الشركات إلى سير عمل ذكي ورقمي.",
+        heroLead: "مهندس ميكاترونكس، مستشار تقني وشريك أودو متخصص في تنفيذ أودو، التطوير المخصص، نشر الأنظمة على VPS و Odoo.sh، أتمتة اللوجستك والمحاسبة، البوابات، الداشبوردات، وربط المواقع مع أودو.",
+        ctaProjects: "شاهد المشاريع", ctaContact: "ابدأ مشروع",
+        profileName: "بكر ثائر قصي", profileSubtitle: "مهندس ميكاترونكس<br>مطور أودو ومستشار تنفيذ",
+        statProjects: "أنظمة ERP وأنظمة مخصصة", statDomains: "مجالات أعمال", statSince: "الدور الاستشاري الحالي", statAI: "سير عمل جاهز للأتمتة",
+        availability: "متاح لتنفيذ أودو، بناء الموديولات، البوابات، تخطيط أنظمة ERP، نشر الأنظمة على VPS، وأتمتة عمليات الشركات داخل العراق وعن بُعد.",
+        aboutKicker: "نبذة", aboutTitle: "تفكير هندسي. تنفيذ ERP. حلول مبنية على واقع العمل.", aboutText: "أجمع بين هندسة الميكاترونكس، تطوير البرمجيات، واستشارات أودو لبناء أنظمة تناسب العمليات الفعلية: المبيعات، المحاسبة، المخزون، التصنيع، الموارد البشرية، اللوجستك، الموافقات، الداشبوردات، المواقع، والتكاملات.",
+        aboutCard1Title: "تنفيذ أودو", aboutCard1Text: "تهيئة كاملة للمبيعات، المحاسبة، المشتريات، المخزون، التصنيع، نقاط البيع، الموارد البشرية، الصيانة، CRM، وسير العمل الخاص بكل قطاع.",
+        aboutCard2Title: "تطوير مخصص", aboutCard2Text: "تخصيصات Python، تقارير، موافقات، بوابات، صلاحيات، أوتوميشن، وموديولات مبنية حسب طريقة عمل العميل.",
+        aboutCard3Title: "نشر وربط الأنظمة", aboutCard3Text: "أودو على VPS و Odoo.sh، قواعد PostgreSQL، مزامنة المواقع، ربط WhatsApp، الداشبوردات، وقراءة المستندات بالذكاء الاصطناعي.",
+        servicesKicker: "الخدمات", servicesTitle: "شنو أبني للشركات", servicesText: "النظام مو مجرد شاشات. الهدف تقليل العمل اليدوي، منع الأخطاء التشغيلية، ربط الفريق، وتسهيل قرارات الإدارة.",
+        service1Title: "أنظمة ERP كاملة", service1Text: "معمارية أودو كاملة من التحليل والتهيئة إلى التخصيص والتدريب والتشغيل الفعلي.",
+        service2Title: "أتمتة المحاسبة واللوجستك", service2Text: "سير عمل بين الشركات، موافقات، مدفوعات، حسابات تحليلية، داشبوردات وتقارير مرتبطة بالعمليات الواقعية.",
+        service3Title: "تصميم مواقع ومتاجر ومنيو إلكتروني", service3Text: "تصميم مواقع احترافية، متاجر إلكترونية، منيو إلكتروني للمطاعم، WordPress/WooCommerce، مزامنة مخزون ومبيعات، وسير تواصل أعمال.",
+        service4Title: "بوابات وصلاحيات", service4Text: "بوابات خارجية للموظفين أو فرق المبيعات، أنظمة موافقات، صلاحيات حسب الدور، وتقليل كلف رخص المستخدمين.",
+        service5Title: "نشر VPS / Odoo.sh", service5Text: "إعداد سيرفرات Linux، Nginx، الدومينات، SSL، بيئات staging/production، النسخ الاحتياطي، اللوجات وفحص الأداء.",
+        service6Title: "سير عمل مدعوم بالذكاء الاصطناعي", service6Text: "قراءة مستندات، تعبئة حقول ذكية، مساعدين تشغيليين، تلخيص تقارير، ومزايا AI عملية داخل أنظمة الأعمال.",
+        projectsKicker: "المشاريع", projectsTitle: "مشاريع ERP وبرمجيات مختارة", projectsText: "نماذج من أعمال تغطي أودو على VPS، أودو.sh، لوجستك مخصص، بوابات، عيادات، مدارس، تصنيع، وتشغيل متعدد الفروع.",
+        p1Title: "نظام شركة مياسين الحسام", p1Text: "نظام إدارة شركة كامل يغطي المبيعات، المحاسبة، المشتريات، المخزون، التصنيع، POS، الموارد البشرية، الصيانة، وتفكيك المنتجات، مع ربط WhatsApp ومزامنة الموقع مع أودو.",
+        p2Title: "نظام الحياه / AstraZeneca لتجارة الأدوية", p2Text: "تنفيذ Odoo.sh لتجارة الأدوية يشمل المحاسبة، المبيعات، المشتريات، لوجستك مخصص، سير عمل بين الشركات، قراءة مستندات بالذكاء الاصطناعي، بوابة موافقات، وداشبوردات KPI.",
+        p3Title: "نظام Shopole ERP", p3Text: "نظام أودو كامل لشركة تصنيع وبناء مصانع، يشمل المبيعات، المشتريات، المخزون، التصنيع، CRM، الصيانة، وبوابة CRM خارجية لتسجيل الفرص البيعية.",
+        p4Title: "نظام أوان الورد", p4Text: "تخصيص Odoo.sh لشركة رائدة بتجارة الحبوب الزراعية بفروع في بغداد والأردن وهولندا، يشمل المبيعات والمشتريات والمخزون والتصنيع والمحاسبة وسير العمل بين الفروع.",
+        p5Title: "نظام EYE Q لإدارة العيادة", p5Text: "نظام عيادة عيون مخصص مبني على Odoo Community، مع موديول عيادة مبني من الصفر ومربوط بالمخزون والمبيعات والمحاسبة وتخصيص التقارير الطبية.",
+        p6Title: "نظام TinaClinic البيطري", p6Text: "حل اشتراكي مبني على Odoo Community مع موديول عيادة بيطرية مخصص حسب متطلبات عالمية، ربط مع تطبيقات أودو، وتصميم PWA.",
+        p7Title: "نظام مدارس الفرات", p7Text: "تخطيط وإدارة نظام كامل وموقع لمجموعة خمس مدارس أهلية، يغطي العمليات، المدرسين، أولياء الأمور، الطلاب، الداشبوردات، التعليم، والمزايا الذكية.",
+        p8Title: "نظام Helm Company ERP", p8Text: "تصميم وإدارة ERP مخصص لمعمل معسل وفحم، يغطي المبيعات، المصاريف، الديون، المخزون، وواجهات موظفي المبيعات المربوطة بالنظام الرئيسي.",
+        experienceKicker: "الخبرة", experienceTitle: "الخلفية المهنية", experienceText: "مزيج من استشارات الحلول البرمجية، تنفيذ أودو، خبرة مبيعات وقيادة فريق، صيانة روبوتات، وهندسة ميكاترونكس.",
+        e1Date: "تشرين الأول 2025 — الآن", e1Title: "Al-Tina — مهندس استشارات تقنية في الحلول البرمجية", e1Text: "استشارات تقنية، تنفيذ أودو، حلول برمجية مخصصة، تحليل سير العمل، تخطيط ERP، ودعم النشر والتشغيل.",
+        e2Date: "أيار 2024 — تشرين الأول 2025", e2Title: "Supercell — Promoter / Team Leader Candidate", e2Text: "خبرة في قسم المبيعات تشمل التواصل مع العملاء، تنسيق الفريق، فهم السوق، والمتابعة التشغيلية.",
+        e3Date: "2023 — 2024", e3Title: "roboiraq — مهندس صيانة وبرمجة روبوتات ذكية", e3Text: "صيانة وبرمجة روبوتات ذكية مع دمج الأنظمة الميكانيكية، التحكم، وحل المشاكل العملية.",
+        e4Date: "2021 — 2025", e4Title: "جامعة بغداد — هندسة ميكاترونكس", e4Text: "بكالوريوس من كلية الخوارزمي لهندسة الميكاترونكس.",
+        skillsKicker: "المهارات", skillsTitle: "التقنيات والأدوات", skillsText: "Stack عملي يركز على تنفيذ ERP، نشر السيرفرات، التخصيص، الأتمتة، المواقع، قواعد البيانات، الروبوتات، والذكاء الاصطناعي.",
+        contactKicker: "تواصل", contactTitle: "خلينا نبني نظام أعمال يشتغل فعلاً.", contactText: "راسلني لتنفيذ أودو، تخطيط ERP مخصص، أتمتة الأنظمة، ربط المواقع مع أودو، أو الاستشارات التقنية.",
+        phoneLabel: "الهاتف", locationLabel: "الموقع", locationValue: "بغداد، العراق", sendBtn: "إرسال عبر الإيميل", footerText: "🦂 by Bakr Alrawi"
+      }
+    };
+
+    const root = document.documentElement;
+    const body = document.body;
+    const themeBtn = document.getElementById('themeBtn');
+    const langBtn = document.getElementById('langBtn');
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    function setTheme(theme) {
+      body.dataset.theme = theme;
+      themeBtn.textContent = theme === 'dark' ? '☀' : '☾';
+      localStorage.setItem('portfolio-theme', theme);
+    }
+
+    function setLang(lang) {
+      body.dataset.lang = lang;
+      body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      root.setAttribute('lang', lang);
+      root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) el.innerHTML = translations[lang][key];
+      });
+      document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+        el.placeholder = lang === 'ar' ? el.dataset.placeholderAr : el.dataset.placeholderEn;
+      });
+      langBtn.textContent = lang === 'ar' ? 'EN' : 'عربي';
+      localStorage.setItem('portfolio-lang', lang);
+      document.title = lang === 'ar' ? 'بكر ثائر قصي | مستشار أودو وحلول برمجية' : 'Bakr Thaer Qusay | Odoo Consultant & Software Solutions';
+    }
+
+    const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+    const savedLang = localStorage.getItem('portfolio-lang') || 'en';
+    setTheme(savedTheme);
+    setLang(savedLang);
+
+    themeBtn.addEventListener('click', () => setTheme(body.dataset.theme === 'dark' ? 'light' : 'dark'));
+    langBtn.addEventListener('click', () => setLang(body.dataset.lang === 'ar' ? 'en' : 'ar'));
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('name').value.trim());
+      const subject = encodeURIComponent(document.getElementById('subject').value.trim());
+      const message = encodeURIComponent(document.getElementById('message').value.trim());
+      const lang = body.dataset.lang;
+      const bodyText = lang === 'ar'
+        ? `الاسم: ${name}%0Aالموضوع: ${subject}%0A%0A${message}`
+        : `Name: ${name}%0ASubject: ${subject}%0A%0A${message}`;
+      window.location.href = `mailto:bakaralrawi52@gmail.com?subject=${subject}&body=${bodyText}`;
+    });
+  </script>
+</body>
+</html>
